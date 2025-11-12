@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perfil - EcoTarefas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-green-50 min-h-screen flex flex-col">
+   <div id="menu"></div>
+
+  <script>
+    fetch("menu.html")
+      .then(res => res.text())
+      .then(html => {
+        const menuDiv = document.getElementById("menu");
+        menuDiv.innerHTML = html;
+
+        // executa o script interno manualmente
+        const script = menuDiv.querySelector("script");
+        if (script) {
+          const novoScript = document.createElement("script");
+          novoScript.textContent = script.textContent;
+          document.body.appendChild(novoScript);
+        }
+      });
+
+  </script>
+
+  <main class="flex-grow p-6 max-w-md mx-auto">
+    <h1 class="text-2xl font-bold text-green-800 mb-6 text-center">Meu Perfil 🌱</h1>
+    <div id="profile" class="bg-white p-6 rounded-2xl shadow-lg text-center text-green-800"></div>
+  </main>
+
+  <footer class="bg-green-700 text-white text-center py-3 mt-6">
+    <p class="text-sm">EcoTarefas © 2025 — Unidos pelo meio ambiente 🌎</p>
+  </footer>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem("ecoUser"));
+    const profileDiv = document.getElementById("profile");
+
+    if (user) {
+      profileDiv.innerHTML = `
+        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=${user.nome}" 
+             alt="Avatar" class="w-24 h-24 mx-auto rounded-full mb-4 shadow-md">
+        <h2 class="text-xl font-bold">${user.nome}</h2>
+
+        <div class="bg-green-100 rounded-full h-4 w-full mb-3">
+          <div class="bg-green-600 h-4 rounded-full transition-all" style="width:${(user.pontos / 200) * 100}%"></div>
+        </div>
+
+        <p class="font-semibold mb-4">Pontos: ${user.pontos}</p>
+
+        <div class="space-x-2">
+          <button id="editBtn" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Editar</button>
+          <button id="logoutBtn" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">Sair</button>
+        </div>
+      `;
+    } else {
+      profileDiv.innerHTML = `
+        <p class="text-gray-700">Nenhum usuário logado.</p>
+        <a href="login.html" class="text-green-700 underline">Ir para o login</a>
+      `;
+    }
+
+    // Edição simples de nome
+    document.addEventListener("click", e => {
+      if (e.target.id === "editBtn") {
+        const novoNome = prompt("Digite o novo nome:", user.nome);
+        if (novoNome && novoNome.trim() !== "") {
+          user.nome = novoNome.trim();
+          localStorage.setItem("ecoUser", JSON.stringify(user));
+          location.reload();
+        }
+      }
+
+      if (e.target.id === "logoutBtn") {
+        localStorage.removeItem("ecoUser");
+        window.location.href = "login.html";
+      }
+    });
+  </script>
+</body>
+</html>

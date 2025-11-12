@@ -1,0 +1,50 @@
+<nav class="bg-green-700 text-white py-4 shadow-md">
+  <div class="container mx-auto flex justify-between items-center px-6">
+    <h1 class="text-xl font-bold">🌿 EcoTarefas</h1>
+    <ul id="menuLinks" class="flex gap-4"></ul>
+  </div>
+</nav>
+
+<script>
+  const menuLinks = document.getElementById("menuLinks");
+  const userData = localStorage.getItem("ecoUser");
+
+  // Função para renderizar o menu de acordo com o login
+  function renderMenu() {
+    menuLinks.innerHTML = ""; // Limpa o conteúdo anterior
+
+    if (!userData) {
+      // Visitante (não logado)
+      menuLinks.innerHTML = `
+        <li><a href="login.html" class="hover:underline">Login</a></li>
+      `;
+    } else {
+      const user = JSON.parse(userData);
+
+      if (user.nome.toLowerCase() === "adm") {
+        // Menu do administrador
+        menuLinks.innerHTML = `
+          <li><a href="admin.html" class="hover:underline">Painel Admin</a></li>
+          <li><button id="logoutBtn" class="hover:underline">Sair</button></li>
+        `;
+      } else {
+        // Menu do usuário comum
+        menuLinks.innerHTML = `
+          <li><a href="tarefas.html" class="hover:underline">Tarefas</a></li>
+          <li><a href="perfil.html" class="hover:underline">Perfil</a></li>
+          <li><button id="logoutBtn" class="hover:underline">Sair</button></li>
+        `;
+      }
+    }
+  }
+
+  renderMenu();
+
+  // Logout
+  document.addEventListener("click", e => {
+    if (e.target.id === "logoutBtn") {
+      localStorage.removeItem("ecoUser");
+      window.location.href = "login.html";
+    }
+  });
+</script>

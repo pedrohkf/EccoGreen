@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ranking Global - EcoTarefas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-green-50 min-h-screen flex flex-col">
+     <div id="menu"></div>
+
+  <script>
+    fetch("menu.html")
+      .then(res => res.text())
+      .then(html => {
+        const menuDiv = document.getElementById("menu");
+        menuDiv.innerHTML = html;
+
+        // executa o script interno manualmente
+        const script = menuDiv.querySelector("script");
+        if (script) {
+          const novoScript = document.createElement("script");
+          novoScript.textContent = script.textContent;
+          document.body.appendChild(novoScript);
+        }
+      });
+
+  </script>
+
+    <main class="flex-grow p-6 max-w-2xl mx-auto">
+        <h2 class="text-2xl font-bold text-green-800 mb-4 text-center">Ranking Global 🌱</h2>
+        <p class="text-gray-600 text-center mb-6">
+            Veja quem mais está ajudando o planeta completando tarefas sustentáveis.
+        </p>
+
+        <ul id="rankingList" class="space-y-3"></ul>
+    </main>
+
+    <footer class="bg-green-700 text-white text-center py-3 mt-6">
+        <p class="text-sm">EcoTarefas © 2025 — Unidos pelo meio ambiente 🌎</p>
+    </footer>
+
+    <script>
+        // Simulação de usuários no localStorage, caso ainda não exista
+        if (!localStorage.getItem("usuarios")) {
+            const usuarios = [
+                { nome: "Pedro", pontos: 120 },
+                { nome: "Mariana", pontos: 200 },
+                { nome: "Lucas", pontos: 80 },
+                { nome: "Carla", pontos: 150 },
+                { nome: "João", pontos: 60 }
+            ];
+            localStorage.setItem("usuarios", JSON.stringify(usuarios));
+        }
+
+        const rankingList = document.getElementById("rankingList");
+
+        // Carrega e ordena os usuários
+        const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+        usuarios.sort((a, b) => b.pontos - a.pontos);
+
+        // Gera o ranking com estilo
+        usuarios.forEach((user, index) => {
+            const medalhas = ["🥇", "🥈", "🥉"];
+            const medalha = medalhas[index] || "🌿";
+
+            const li = document.createElement("li");
+            li.className =
+                "bg-white p-4 rounded-xl shadow flex items-center justify-between hover:scale-[1.02] transition-transform";
+            li.innerHTML = `
+          <div class="flex items-center space-x-3">
+            <span class="text-2xl">${medalha}</span>
+            <span class="font-medium text-green-900">${user.nome}</span>
+          </div>
+          <div class="text-right">
+            <p class="text-green-700 font-semibold">${user.pontos} pts</p>
+            <div class="bg-green-100 rounded-full w-24 h-2 mt-1">
+              <div class="bg-green-600 h-2 rounded-full" style="width:${(user.pontos / 200) * 100}%"></div>
+            </div>
+          </div>
+        `;
+            rankingList.appendChild(li);
+        });
+    </script>
+</body>
+
+</html>

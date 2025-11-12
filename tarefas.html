@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarefas | EcoTarefas 🌱</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+</head>
+
+<body onload="carregarTarefas()" class="bg-green-50 text-gray-800 min-h-screen flex flex-col">
+  <div id="menu"></div>
+
+  <script>
+    fetch("menu.html")
+      .then(res => res.text())
+      .then(html => {
+        const menuDiv = document.getElementById("menu");
+        menuDiv.innerHTML = html;
+
+        // executa o script interno manualmente
+        const script = menuDiv.querySelector("script");
+        if (script) {
+          const novoScript = document.createElement("script");
+          novoScript.textContent = script.textContent;
+          document.body.appendChild(novoScript);
+        }
+      });
+
+  </script>
+
+  <!-- Conteúdo principal -->
+  <main class="flex-1 container mx-auto p-6">
+    <h1 class="text-4xl font-bold text-green-700 mb-4 text-center" data-aos="fade-up">Minhas Tarefas 🌿</h1>
+    <p class="text-gray-600 text-center mb-10" data-aos="fade-up" data-aos-delay="100">
+      Complete tarefas ecológicas e ganhe pontos! Cada ação sua ajuda o planeta e aumenta seu progresso verde 🌎
+    </p>
+
+    <!-- Pontuação -->
+    <div class="bg-green-100 border border-green-200 p-4 rounded-lg shadow-md text-center mb-8 max-w-md mx-auto"
+      data-aos="fade-up" data-aos-delay="150">
+      <p class="font-semibold text-green-800 text-lg">Pontuação Total</p>
+      <h2 id="pontos" class="text-3xl font-bold text-green-700">0 🌱</h2>
+    </div>
+
+    <!-- Lista de tarefas -->
+    <div id="listaTarefas" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" data-aos="fade-up" data-aos-delay="200">
+      <!-- Tarefas serão carregadas via JS -->
+    </div>
+
+    <!-- Tutorial -->
+    <section class="mt-16 bg-white shadow-lg rounded-2xl p-8 max-w-4xl mx-auto" data-aos="fade-up" data-aos-delay="300">
+      <h2 class="text-2xl font-bold text-green-700 mb-4">Como usar o EcoTarefas?</h2>
+      <ol class="list-decimal list-inside text-left text-gray-700 space-y-2">
+        <li>Entre diariamente e confira novas tarefas ecológicas 🌞</li>
+        <li>Realize as ações no mundo real, como plantar uma árvore ou economizar energia 💧</li>
+        <li>Marque a tarefa como <strong>Concluída</strong> para ganhar pontos e subir no ranking 🏆</li>
+        <li>Acompanhe seu progresso e inspire outras pessoas a ajudarem o planeta 💚</li>
+      </ol>
+      <p class="mt-6 text-green-600 font-medium">
+        Dica: quanto mais tarefas concluir, mais recompensas você desbloqueia! ✨
+      </p>
+    </section>
+  </main>
+
+  <footer class="mt-16 py-6 bg-green-700 text-green-50 text-center">
+    <p>&copy; 2025 EcoTarefas - Feito com 💚 pela comunidade sustentável.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+
+    function carregarTarefas() {
+      const container = document.getElementById("listaTarefas");
+      container.innerHTML = "";
+
+      let tarefas = JSON.parse(localStorage.getItem("tarefas")) || [];
+      if (tarefas.length === 0) {
+        tarefas = [
+          { id: 1, titulo: "Plantar uma árvore", descricao: "Ajude a natureza plantando uma muda em sua rua ou jardim.", pontos: 20, concluida: false },
+          { id: 2, titulo: "Economizar energia", descricao: "Desligue aparelhos quando não estiver usando. Poupe energia!", pontos: 10, concluida: false },
+          { id: 3, titulo: "Usar transporte sustentável", descricao: "Caminhe, pedale ou use transporte público por um dia.", pontos: 15, concluida: false },
+          { id: 4, titulo: "Reciclar resíduos", descricao: "Separe plástico, papel, vidro e metal corretamente.", pontos: 10, concluida: false },
+          { id: 5, titulo: "Evitar desperdício de água", descricao: "Tome banhos rápidos e feche a torneira ao escovar os dentes.", pontos: 5, concluida: false }
+        ];
+        localStorage.setItem("tarefas", JSON.stringify(tarefas));
+      }
+
+      tarefas.forEach(t => {
+        const card = document.createElement("div");
+        card.className = "bg-green-100 rounded-xl p-5 shadow-md flex flex-col justify-between transition-transform transform hover:scale-105 hover:shadow-lg";
+
+        card.innerHTML = `
+          <div>
+            <h3 class="text-lg font-semibold text-green-800 mb-2">${t.titulo}</h3>
+            <p class="text-gray-700 text-sm mb-3">${t.descricao}</p>
+          </div>
+          <button 
+            onclick="concluirTarefa(${t.id})" 
+            class="mt-auto py-2 px-4 rounded-full text-white ${t.concluida ? 'bg-green-400 cursor-not-allowed' : 'bg-green-600 hover:bg-green-700'} transition">
+            ${t.concluida ? '✔️ Concluída' : `+${t.pontos} pontos`}
+          </button>
+        `;
+
+        container.appendChild(card);
+      });
+
+      atualizarPontos();
+    }
+
+    function concluirTarefa(id) {
+      let tarefas = JSON.parse(localStorage.getItem("tarefas")) || [];
+      let pontos = parseInt(localStorage.getItem("pontos")) || 0;
+
+      const tarefa = tarefas.find(t => t.id === id);
+      if (!tarefa || tarefa.concluida) return;
+
+      tarefa.concluida = true;
+      pontos += tarefa.pontos;
+
+      localStorage.setItem("tarefas", JSON.stringify(tarefas));
+      localStorage.setItem("pontos", pontos);
+
+      carregarTarefas();
+    }
+
+    function atualizarPontos() {
+      const pontos = parseInt(localStorage.getItem("pontos")) || 0;
+      document.getElementById("pontos").textContent = `${pontos} 🌱`;
+    }
+  </script>
+</body>
+
+</html>

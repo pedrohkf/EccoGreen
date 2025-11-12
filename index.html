@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoTarefas 🌱</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+</head>
+
+<body class="bg-green-50 min-h-screen flex flex-col text-center font-sans">
+
+  <!-- Menu carregado dinamicamente -->
+  <div id="menu"></div>
+
+  <script>
+    fetch("menu.html")
+      .then(res => res.text())
+      .then(html => {
+        const menuDiv = document.getElementById("menu");
+        menuDiv.innerHTML = html;
+
+        // executa o script interno manualmente
+        const script = menuDiv.querySelector("script");
+        if (script) {
+          const novoScript = document.createElement("script");
+          novoScript.textContent = script.textContent;
+          document.body.appendChild(novoScript);
+        }
+      });
+
+  </script>
+
+
+  <!-- Hero Section -->
+  <section id="hero"
+    class="flex flex-col md:flex-row items-center justify-center px-8 py-16 gap-10 bg-gradient-to-br from-green-100 to-green-50">
+    <div class="max-w-lg text-left" data-aos="fade-right">
+      <h1 class="text-5xl font-extrabold text-green-700 mb-4">EcoTarefas 🌿</h1>
+      <p class="text-gray-700 text-lg mb-6">
+        Pequenas ações, grandes impactos. Registre suas tarefas ecológicas e veja o planeta se transformar junto com
+        você!
+      </p>
+      <a href="tarefas.html"
+        class="px-6 py-3 bg-green-600 text-white rounded-full shadow hover:bg-green-700 transition duration-300">
+        Começar Agora
+      </a>
+    </div>
+    <img src="https://images.unsplash.com/photo-1523978591478-c753949ff840?auto=format&fit=crop&w=600&q=60"
+      class="rounded-2xl shadow-lg w-full max-w-md" alt="Ilustração ecológica" data-aos="fade-left" />
+  </section>
+
+  <!-- Missão -->
+  <section class="py-20 bg-white text-center" data-aos="fade-up">
+    <h2 class="text-3xl font-bold text-green-700 mb-4">Por que o EcoTarefas?</h2>
+    <p class="text-gray-600 max-w-2xl mx-auto">
+      Nosso objetivo é inspirar pequenas atitudes que geram grandes resultados. Ao registrar suas ações diárias, você
+      ajuda o planeta e incentiva outras pessoas a fazerem o mesmo.
+    </p>
+
+    <div class="grid md:grid-cols-3 gap-8 mt-10 max-w-5xl mx-auto">
+      <div class="p-6 bg-green-100 rounded-xl shadow" data-aos="zoom-in">
+        <h3 class="font-semibold text-lg text-green-800 mb-2">🌎 Conscientize</h3>
+        <p class="text-gray-700 text-sm">Entenda o impacto de cada escolha e inspire sua comunidade.</p>
+      </div>
+      <div class="p-6 bg-green-100 rounded-xl shadow" data-aos="zoom-in" data-aos-delay="100">
+        <h3 class="font-semibold text-lg text-green-800 mb-2">🌱 Aja</h3>
+        <p class="text-gray-700 text-sm">Registre suas ações ecológicas e veja seu progresso em tempo real.</p>
+      </div>
+      <div class="p-6 bg-green-100 rounded-xl shadow" data-aos="zoom-in" data-aos-delay="200">
+        <h3 class="font-semibold text-lg text-green-800 mb-2">🏆 Inspire</h3>
+        <p class="text-gray-700 text-sm">Suba no ranking e mostre que pequenas atitudes fazem grande diferença.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-6 bg-green-700 text-green-50 mt-10">
+    <p>&copy; 2025 EcoTarefas - Feito com 💚 pela comunidade.</p>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 800,
+      easing: 'ease-in-out',
+      once: true
+    });
+  </script>
+</body>
+
+</html>
